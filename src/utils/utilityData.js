@@ -17,6 +17,7 @@ const luaScript = `
       end
 
       redis.call("ZADD", KEYS[1], now, ARGV[4])
+      redis.call("EXPIRE", KEYS[1], tonumber(ARGV[3]))
 
       return { current_count + 1, 0, 1 }
     `;
